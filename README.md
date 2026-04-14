@@ -30,6 +30,7 @@ Este projeto apresenta uma comparação entre o uso do KiloCode e o uso de IA po
 |----------------------|--------|-----------|
 | KiloCode | 2.0 | Assistente de IA para desenvolvimento e automação de testes |
 | Visual Studio Code | 1.85+ | IDE utilizada para integração com KiloCode |
+| Liev | n/a | Gateway de LLMs |
 | Java | 11 | Linguagem de programação principal |
 | Maven | 3.8.6 | Gerenciador de dependências e build |
 | Selenium | 4.8.3 | Framework para automação de navegadores web |
