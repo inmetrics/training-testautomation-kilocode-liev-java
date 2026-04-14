@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Histórico de Pedidos - Sistema TIM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2, h3 {
+            color: #004B93;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004B93;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #004B93;
+        }
+        .order-filters {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .filter-group {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+        .filter-group select, .filter-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .btn {
+            background-color: #004B93;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .btn:hover {
+            background-color: #003366;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .order-list {
+            margin-bottom: 30px;
+        }
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #ddd;
+        }
+        .order-number {
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .order-date {
+            color: #666;
+        }
+        .order-status {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .status-entregue {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-processando {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-enviado {
+            background-color: #cce5ff;
+            color: #004085;
+        }
+        .status-cancelado {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .order-content {
+            padding: 15px;
+        }
+        .order-items {
+            margin-bottom: 15px;
+        }
+        .order-item {
+            display: flex;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .order-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+        .item-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            margin-right: 15px;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .item-price {
+            color: #004B93;
+            font-weight: bold;
+        }
+        .order-summary {
+            display: flex;
+            justify-content: space-between;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+        .order-total {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .order-actions {
+            display: flex;
+            gap: 10px;
+        }
+        .order-details {
+            margin-top: 20px;
+        }
+        .details-section {
+            margin-bottom: 20px;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .detail-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+        }
+        .detail-card h3 {
+            margin-top: 0;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        .tracking-info {
+            margin-top: 20px;
+        }
+        .tracking-timeline {
+            position: relative;
+            margin-left: 20px;
+            padding-left: 20px;
+            border-left: 2px solid #ddd;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -26px;
+            top: 5px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: #004B93;
+        }
+        .timeline-item.active::before {
+            background-color: #28a745;
+            width: 14px;
+            height: 14px;
+            left: -28px;
+            top: 3px;
+        }
+        .timeline-date {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        .timeline-status {
+            font-weight: bold;
+        }
+        .timeline-description {
+            color: #333;
+        }
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .pagination a {
+            display: inline-block;
+            padding: 8px 12px;
+            margin: 0 5px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            text-decoration: none;
+            color: #333;
+        }
+        .pagination a:hover {
+            background-color: #f0f0f0;
+        }
+        .pagination a.active {
+            background-color: #004B93;
+            color: white;
+            border-color: #004B93;
+        }
+        .empty-orders {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+        .empty-orders p {
+            margin-bottom: 20px;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            overflow: auto;
+        }
+        .modal-content {
+            background-color: #fff;
+            margin: 50px auto;
+            padding: 20px;
+            border-radius: 5px;
+            max-width: 800px;
+            position: relative;
+        }
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 20px;
+        }
+        .tab-button {
+            padding: 10px 20px;
+            background-color: #f5f5f5;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            cursor: pointer;
+            margin-right: 5px;
+        }
+        .tab-button.active {
+            background-color: #fff;
+            border-bottom: 1px solid #fff;
+            margin-bottom: -1px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">TIM Shop</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Produtos</a>
+                <a href="#">Categorias</a>
+                <a href="#">Minha Conta</a>
+                <a href="#" class="active">Meus Pedidos</a>
+                <a href="#">Carrinho</a>
+            </div>
+        </div>
+
+        <h1>Histórico de Pedidos</h1>
+        
+        <div class="order-filters">
+            <div class="filter-group">
+                <label for="filtroStatus">Status:</label>
+                <select id="filtroStatus">
+                    <option value="todos">Todos</option>
+                    <option value="processando">Em processamento</option>
+                    <option value="enviado">Enviado</option>
+                    <option value="entregue">Entregue</option>
+                    <option value="cancelado">Cancelado</option>
+                </select>
+                
+                <label for="filtroPeriodo">Período:</label>
+                <select id="filtroPeriodo">
+                    <option value="todos">Todos</option>
+                    <option value="30dias">Últimos 30 dias</option>
+                    <option value="6meses">Últimos 6 meses</option>
+                    <option value="12meses">Últimos 12 meses</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <input type="text" id="pesquisaPedido" placeholder="Buscar por número do pedido">
+                <button class="btn" id="btnPesquisar">Buscar</button>
+            </div>
+        </div>
+        
+        <div class="order-list" id="listaPedidos">
+            <div class="order-card" data-order-id="12345">
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">Pedido #12345</div>
+                        <div class="order-date">Data: 25/03/2023</div>
+                    </div>
+                    <div class="order-status status-entregue">Entregue</div>
+                </div>
+                <div class="order-content">
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Smartphone XYZ" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Smartphone XYZ Ultra Premium</div>
+                                <div>Quantidade: 1</div>
+                                <div class="item-price">R$ 2.499,00</div>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Capa Protetora" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Capa Protetora Premium</div>
+                                <div>Quantidade: 2</div>
+                                <div class="item-price">R$ 199,80</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-total">Total: R$ 2.723,80</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary btn-detalhes">Ver Detalhes</button>
+                            <button class="btn btn-comprar-novamente">Comprar Novamente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-card" data-order-id="12346">
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">Pedido #12346</div>
+                        <div class="order-date">Data: 10/04/2023</div>
+                    </div>
+                    <div class="order-status status-enviado">Enviado</div>
+                </div>
+                <div class="order-content">
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Fone de Ouvido" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Fone de Ouvido Bluetooth</div>
+                                <div>Quantidade: 1</div>
+                                <div class="item-price">R$ 299,90</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-total">Total: R$ 324,90</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary btn-detalhes">Ver Detalhes</button>
+                            <button class="btn">Rastrear Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-card" data-order-id="12347">
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">Pedido #12347</div>
+                        <div class="order-date">Data: 15/04/2023</div>
+                    </div>
+                    <div class="order-status status-processando">Em processamento</div>
+                </div>
+                <div class="order-content">
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Smartwatch" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Smartwatch Pro</div>
+                                <div>Quantidade: 1</div>
+                                <div class="item-price">R$ 899,90</div>
+                            </div>
+                        </div>
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Pulseira" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Pulseira de Silicone</div>
+                                <div>Quantidade: 2</div>
+                                <div class="item-price">R$ 99,80</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-total">Total: R$ 999,70</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary btn-detalhes">Ver Detalhes</button>
+                            <button class="btn btn-secondary">Cancelar Pedido</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-card" data-order-id="12348">
+                <div class="order-header">
+                    <div>
+                        <div class="order-number">Pedido #12348</div>
+                        <div class="order-date">Data: 20/04/2023</div>
+                    </div>
+                    <div class="order-status status-cancelado">Cancelado</div>
+                </div>
+                <div class="order-content">
+                    <div class="order-items">
+                        <div class="order-item">
+                            <img src="https://via.placeholder.com/80" alt="Carregador" class="item-image">
+                            <div class="item-details">
+                                <div class="item-name">Carregador Rápido 45W</div>
+                                <div>Quantidade: 1</div>
+                                <div class="item-price">R$ 149,90</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="order-summary">
+                        <div class="order-total">Total: R$ 149,90</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary btn-detalhes">Ver Detalhes</button>
+                            <button class="btn btn-comprar-novamente">Comprar Novamente</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="pagination">
+            <a href="#" class="active">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+            <a href="#">&raquo;</a>
+        </div>
+        
+        <div id="modalDetalhes" class="modal">
+            <div class="modal-content">
+                <span class="close-modal">&times;</span>
+                <h2>Detalhes do Pedido #<span id="modalNumeroPedido">12345</span></h2>
+                
+                <div class="tab-buttons">
+                    <div class="tab-button active" data-tab="resumo">Resumo</div>
+                    <div class="tab-button" data-tab="rastreamento">Rastreamento</div>
+                    <div class="tab-button" data-tab="fatura">Fatura</div>
+                </div>
+                
+                <div id="resumo" class="tab-content active">
+                    <div class="details-grid">
+                        <div class="detail-card">
+                            <h3>Informações do Pedido</h3>
+                            <p><strong>Data do Pedido:</strong> <span id="dataPedido">25/03/2023</span></p>
+                            <p><strong>Status:</strong> <span id="statusPedido">Entregue</span></p>
+                            <p><strong>Método de Pagamento:</strong> <span id="metodoPagamento">Cartão de Crédito</span></p>
+                            <p><strong>Parcelas:</strong> <span id="parcelasPagamento">3x de R$ 907,93</span></p>
+                        </div>
+                        
+                        <div class="detail-card">
+                            <h3>Endereço de Entrega</h3>
+                            <p><strong>Destinatário:</strong> <span id="nomeDestinatario">João Silva</span></p>
+                            <p><span id="enderecoEntrega">Rua das Flores, 123, Apto 101</span></p>
+                            <p><span id="bairroEntrega">Jardim Primavera</span> - <span id="cidadeEntrega">São Paulo</span>/<span id="estadoEntrega">SP</span></p>
+                            <p><strong>CEP:</strong> <span id="cepEntrega">01234-567</span></p>
+                        </div>
+                    </div>
+                    
+                    <div class="order-details">
+                        <h3>Itens do Pedido</h3>
+                        <div class="order-items" id="detalhesItens">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/80" alt="Smartphone XYZ" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-name">Smartphone XYZ Ultra Premium</div>
+                                    <div>Quantidade: 1</div>
+                                    <div>Preço unitário: R$ 2.499,00</div>
+                                    <div class="item-price">Subtotal: R$ 2.499,00</div>
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/80" alt="Capa Protetora" class="item-image">
+                                <div class="item-details">
+                                    <div class="item-name">Capa Protetora Premium</div>
+                                    <div>Quantidade: 2</div>
+                                    <div>Preço unitário: R$ 99,90</div>
+                                    <div class="item-price">Subtotal: R$ 199,80</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="order-summary">
+                            <div>
+                                <div><strong>Subtotal:</strong> R$ 2.698,80</div>
+                                <div><strong>Frete:</strong> R$ 25,00</div>
+                                <div><strong>Total:</strong> R$ 2.723,80</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="rastreamento" class="tab-content">
+                    <div class="tracking-info">
+                        <h3>Informações de Rastreamento</h3>
+                        <p><strong>Código de Rastreio:</strong> <span id="codigoRastreio">BR123456789TIM</span></p>
+                        <p><strong>Transportadora:</strong> <span id="transportadora">Transportadora Expressa</span></p>
+                        
+                        <div class="tracking-timeline">
+                            <div class="timeline-item active">
+                                <div class="timeline-date">25/03/2023 - 15:30</div>
+                                <div class="timeline-status">Entregue</div>
+                                <div class="timeline-description">Pedido entregue ao destinatário</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">24/03/2023 - 09:15</div>
+                                <div class="timeline-status">Em rota de entrega</div>
+                                <div class="timeline-description">Pedido saiu para entrega</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">23/03/2023 - 18:40</div>
+                                <div class="timeline-status">Chegou na unidade local</div>
+                                <div class="timeline-description">Pedido chegou na unidade de distribuição local</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">22/03/2023 - 10:20</div>
+                                <div class="timeline-status">Em trânsito</div>
+                                <div class="timeline-description">Pedido em trânsito para a unidade de distribuição</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">21/03/2023 - 14:50</div>
+                                <div class="timeline-status">Pedido enviado</div>
+                                <div class="timeline-description">Pedido foi enviado pelo remetente</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">20/03/2023 - 11:30</div>
+                                <div class="timeline-status">Processando</div>
+                                <div class="timeline-description">Pedido está sendo preparado para envio</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="fatura" class="tab-content">
+                    <div class="invoice-details">
+                        <h3>Dados da Fatura</h3>
+                        <p><strong>Número da Fatura:</strong> <span id="numeroFatura">INV-12345-2023</span></p>
+                        <p><strong>Data de Emissão:</strong> <span id="dataEmissao">20/03/2023</span></p>
+                        <p><strong>Método de Pagamento:</strong> <span id="metodoPagamentoFatura">Cartão de Crédito</span></p>
+                        <p><strong>Status do Pagamento:</strong> <span id="statusPagamento">Pago</span></p>
+                        
+                        <div class="actions">
+                            <button class="btn" id="btnDownloadFatura">Download da Fatura</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div id="semPedidos" class="empty-orders" style="display: none;">
+            <h2>Você ainda não possui pedidos</h2>
+            <p>Quando você fizer um pedido, ele aparecerá aqui para você acompanhar.</p>
+            <button class="btn" id="btnComecarComprar">Começar a Comprar</button>
+        </div>
+    </div>
+
+    <script>
+        // Filtro de pedidos
+        document.getElementById('filtroStatus').addEventListener('change', function() {
+            filtrarPedidos();
+        });
+        
+        document.getElementById('filtroPeriodo').addEventListener('change', function() {
+            filtrarPedidos();
+        });
+        
+        document.getElementById('btnPesquisar').addEventListener('click', function() {
+            filtrarPedidos();
+        });
+        
+        function filtrarPedidos() {
+            const status = document.getElementById('filtroStatus').value;
+            const periodo = document.getElementById('filtroPeriodo').value;
+            const pesquisa = document.getElementById('pesquisaPedido').value.trim().toLowerCase();
+            
+            const pedidos = document.querySelectorAll('.order-card');
+            let encontrados = 0;
+            
+            pedidos.forEach(pedido => {
+                let mostrar = true;
+                
+                // Filtro por status
+                if (status !== 'todos') {
+                    const statusPedido = pedido.querySelector('.order-status').classList;
+                    if (!statusPedido.contains('status-' + status)) {
+                        mostrar = false;
+                    }
+                }
+                
+                // Filtro por número do pedido
+                if (pesquisa) {
+                    const numeroPedido = pedido.querySelector('.order-number').textContent.toLowerCase();
+                    if (!numeroPedido.includes(pesquisa)) {
+                        mostrar = false;
+                    }
+                }
+                
+                // Aplicar filtro
+                if (mostrar) {
+                    pedido.style.display = 'block';
+                    encontrados++;
+                } else {
+                    pedido.style.display = 'none';
+                }
+            });
+            
+            // Mostrar mensagem se não houver pedidos
+            if (encontrados === 0) {
+                document.getElementById('semPedidos').style.display = 'block';
+            } else {
+                document.getElementById('semPedidos').style.display = 'none';
+            }
+        }
+        
+        // Modal de detalhes do pedido
+        const modal = document.getElementById('modalDetalhes');
+        const botoesDetalhes = document.querySelectorAll('.btn-detalhes');
+        const closeModal = document.querySelector('.close-modal');
+        
+        botoesDetalhes.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const pedidoId = this.closest('.order-card').getAttribute('data-order-id');
+                document.getElementById('modalNumeroPedido').textContent = pedidoId;
+                modal.style.display = 'block';
+            });
+        });
+        
+        closeModal.addEventListener('click', function() {
+            modal.style.display = 'none';
+        });
+        
+        window.addEventListener('click', function(event) {
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+        
+        // Navegação entre abas do modal
+        const tabButtons = document.querySelectorAll('.tab-button');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons and contents
+                tabButtons.forEach(btn => btn.classList.remove('active'));
+                tabContents.forEach(content => content.classList.remove('active'));
+                
+                // Add active class to clicked button and corresponding content
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Botões de comprar novamente
+        const botoesComprarNovamente = document.querySelectorAll('.btn-comprar-novamente');
+        
+        botoesComprarNovamente.forEach(botao => {
+            botao.addEventListener('click', function() {
+                alert('Os itens foram adicionados ao seu carrinho!');
+            });
+        });
+        
+        // Botão de download da fatura
+        document.getElementById('btnDownloadFatura').addEventListener('click', function() {
+            alert('Download da fatura iniciado!');
+        });
+        
+        // Botão de começar a comprar
+        document.getElementById('btnComecarComprar').addEventListener('click', function() {
+            alert('Redirecionando para a página de produtos...');
+        });
+        
+        // Paginação
+        const linksPaginacao = document.querySelectorAll('.pagination a');
+        
+        linksPaginacao.forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Remove a classe active de todos os links
+                linksPaginacao.forEach(l => l.classList.remove('active'));
+                
+                // Adiciona a classe active ao link clicado
+                this.classList.add('active');
+                
+                // Aqui seria feita a lógica para carregar a página correspondente
+            });
+        });
+    </script>
+</body>
+</html>

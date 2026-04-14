@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu Perfil - Sistema TIM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h1, h2 {
+            color: #004B93;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004B93;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #004B93;
+        }
+        .profile-container {
+            display: flex;
+            gap: 30px;
+        }
+        .sidebar {
+            flex: 0 0 250px;
+        }
+        .content {
+            flex: 1;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .menu-list li {
+            margin-bottom: 5px;
+        }
+        .menu-list a {
+            display: block;
+            padding: 12px 15px;
+            text-decoration: none;
+            color: #333;
+            border-radius: 4px;
+        }
+        .menu-list a:hover {
+            background-color: #f0f0f0;
+        }
+        .menu-list a.active {
+            background-color: #004B93;
+            color: white;
+        }
+        .profile-section {
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        .form-row {
+            display: flex;
+            gap: 15px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .btn {
+            background-color: #004B93;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #003366;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        .profile-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: #666;
+            margin-right: 20px;
+        }
+        .profile-info h2 {
+            margin: 0 0 5px 0;
+        }
+        .profile-info p {
+            margin: 0;
+            color: #666;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .address-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        .address-card h3 {
+            margin-top: 0;
+        }
+        .address-actions {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+        }
+        .address-actions button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            margin-left: 10px;
+            color: #666;
+        }
+        .address-actions button:hover {
+            color: #004B93;
+        }
+        .address-default {
+            background-color: #e6f0ff;
+            border-color: #004B93;
+        }
+        .address-default::before {
+            content: "Padrão";
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            background-color: #004B93;
+            color: white;
+            padding: 2px 8px;
+            font-size: 12px;
+            border-radius: 10px;
+        }
+        .add-new {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed #ddd;
+            border-radius: 4px;
+            padding: 20px;
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+        .add-new:hover {
+            border-color: #004B93;
+            color: #004B93;
+        }
+        .add-new span {
+            margin-left: 10px;
+        }
+        .order-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 15px;
+        }
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+        }
+        .order-number {
+            font-weight: bold;
+        }
+        .order-status {
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 14px;
+        }
+        .status-entregue {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-processando {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-cancelado {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .order-items {
+            margin-bottom: 10px;
+        }
+        .order-item {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        .order-item img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-right: 10px;
+        }
+        .order-item-details {
+            flex: 1;
+        }
+        .order-item-name {
+            font-weight: bold;
+        }
+        .order-total {
+            text-align: right;
+            font-weight: bold;
+        }
+        .order-actions {
+            margin-top: 10px;
+            text-align: right;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">TIM Shop</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Produtos</a>
+                <a href="#">Categorias</a>
+                <a href="#" class="active">Minha Conta</a>
+                <a href="#">Carrinho</a>
+            </div>
+        </div>
+
+        <div class="profile-container">
+            <div class="sidebar">
+                <ul class="menu-list">
+                    <li><a href="#" class="active" data-tab="meusDados">Meus Dados</a></li>
+                    <li><a href="#" data-tab="enderecos">Endereços</a></li>
+                    <li><a href="#" data-tab="pedidos">Meus Pedidos</a></li>
+                    <li><a href="#" data-tab="favoritos">Favoritos</a></li>
+                    <li><a href="#" data-tab="seguranca">Segurança</a></li>
+                    <li><a href="#" data-tab="notificacoes">Notificações</a></li>
+                    <li><a href="#" id="btnSair">Sair</a></li>
+                </ul>
+            </div>
+            
+            <div class="content">
+                <div class="profile-header">
+                    <div class="profile-avatar" id="avatarUsuario">JS</div>
+                    <div class="profile-info">
+                        <h2 id="nomeUsuario">João Silva</h2>
+                        <p id="emailUsuario">joao.silva@email.com</p>
+                        <p>Cliente desde: <span id="dataCadastro">15/03/2023</span></p>
+                    </div>
+                </div>
+                
+                <div id="meusDados" class="tab-content active">
+                    <h2>Meus Dados</h2>
+                    <form id="formDadosPessoais">
+                        <div class="profile-section">
+                            <h3>Informações Pessoais</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nome" class="required">Nome</label>
+                                    <input type="text" id="nome" name="nome" value="João" required>
+                                    <div id="erroNome" class="error-message">Por favor, informe seu nome</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="sobrenome" class="required">Sobrenome</label>
+                                    <input type="text" id="sobrenome" name="sobrenome" value="Silva" required>
+                                    <div id="erroSobrenome" class="error-message">Por favor, informe seu sobrenome</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="cpf" class="required">CPF</label>
+                                    <input type="text" id="cpf" name="cpf" value="123.456.789-00" required>
+                                    <div id="erroCpf" class="error-message">Por favor, informe um CPF válido</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dataNascimento">Data de Nascimento</label>
+                                    <input type="date" id="dataNascimento" name="dataNascimento" value="1990-05-15">
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="genero">Gênero</label>
+                                    <select id="genero" name="genero">
+                                        <option value="">Selecione</option>
+                                        <option value="masculino" selected>Masculino</option>
+                                        <option value="feminino">Feminino</option>
+                                        <option value="outro">Outro</option>
+                                        <option value="nao_informar">Prefiro não informar</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-section">
+                            <h3>Contato</h3>
+                            <div class="form-group">
+                                <label for="email" class="required">E-mail</label>
+                                <input type="email" id="email" name="email" value="joao.silva@email.com" required>
+                                <div id="erroEmail" class="error-message">Por favor, informe um e-mail válido</div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="telefone" class="required">Telefone</label>
+                                    <input type="tel" id="telefone" name="telefone" value="(11) 98765-4321" required>
+                                    <div id="erroTelefone" class="error-message">Por favor, informe um telefone válido</div>
+                                </div>
+                                <div class="form-group">
+                                    <label for="telefoneAdicional">Telefone Adicional</label>
+                                    <input type="tel" id="telefoneAdicional" name="telefoneAdicional" value="">
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="actions">
+                            <button type="button" id="btnCancelarDados" class="btn btn-secondary">Cancelar</button>
+                            <button type="submit" id="btnSalvarDados" class="btn">Salvar Alterações</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="enderecos" class="tab-content">
+                    <h2>Meus Endereços</h2>
+                    
+                    <div class="address-card address-default">
+                        <div class="address-actions">
+                            <button type="button" class="btn-editar">Editar</button>
+                            <button type="button" class="btn-remover">Remover</button>
+                        </div>
+                        <h3>Casa</h3>
+                        <p>Rua das Flores, 123</p>
+                        <p>Apto 101</p>
+                        <p>Jardim Primavera - São Paulo/SP</p>
+                        <p>CEP: 01234-567</p>
+                    </div>
+                    
+                    <div class="address-card">
+                        <div class="address-actions">
+                            <button type="button" class="btn-editar">Editar</button>
+                            <button type="button" class="btn-remover">Remover</button>
+                            <button type="button" class="btn-padrao">Tornar Padrão</button>
+                        </div>
+                        <h3>Trabalho</h3>
+                        <p>Av. Paulista, 1000</p>
+                        <p>Sala 1010</p>
+                        <p>Bela Vista - São Paulo/SP</p>
+                        <p>CEP: 01310-100</p>
+                    </div>
+                    
+                    <div class="add-new" id="btnAdicionarEndereco">
+                        <span>+ Adicionar Novo Endereço</span>
+                    </div>
+                </div>
+                
+                <div id="pedidos" class="tab-content">
+                    <h2>Meus Pedidos</h2>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-number">Pedido #12345</div>
+                                <div>Data: 25/03/2023</div>
+                            </div>
+                            <div class="order-status status-entregue">Entregue</div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/50" alt="Smartphone XYZ">
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Smartphone XYZ Ultra Premium</div>
+                                    <div>Qtd: 1</div>
+                                    <div>R$ 2.499,00</div>
+                                </div>
+                            </div>
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/50" alt="Capa Protetora">
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Capa Protetora Premium</div>
+                                    <div>Qtd: 2</div>
+                                    <div>R$ 199,80</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-total">Total: R$ 2.723,80</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary">Ver Detalhes</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-number">Pedido #12346</div>
+                                <div>Data: 10/04/2023</div>
+                            </div>
+                            <div class="order-status status-processando">Em processamento</div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/50" alt="Fone de Ouvido">
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Fone de Ouvido Bluetooth</div>
+                                    <div>Qtd: 1</div>
+                                    <div>R$ 299,90</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-total">Total: R$ 299,90</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary">Ver Detalhes</button>
+                            <button class="btn">Rastrear Pedido</button>
+                        </div>
+                    </div>
+                    
+                    <div class="order-card">
+                        <div class="order-header">
+                            <div>
+                                <div class="order-number">Pedido #12347</div>
+                                <div>Data: 15/04/2023</div>
+                            </div>
+                            <div class="order-status status-cancelado">Cancelado</div>
+                        </div>
+                        <div class="order-items">
+                            <div class="order-item">
+                                <img src="https://via.placeholder.com/50" alt="Carregador">
+                                <div class="order-item-details">
+                                    <div class="order-item-name">Carregador Rápido 45W</div>
+                                    <div>Qtd: 1</div>
+                                    <div>R$ 149,90</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="order-total">Total: R$ 149,90</div>
+                        <div class="order-actions">
+                            <button class="btn btn-secondary">Ver Detalhes</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="favoritos" class="tab-content">
+                    <h2>Meus Favoritos</h2>
+                    <p>Você ainda não adicionou produtos aos favoritos.</p>
+                </div>
+                
+                <div id="seguranca" class="tab-content">
+                    <h2>Segurança</h2>
+                    <form id="formAlterarSenha">
+                        <div class="profile-section">
+                            <h3>Alterar Senha</h3>
+                            <div class="form-group">
+                                <label for="senhaAtual" class="required">Senha Atual</label>
+                                <input type="password" id="senhaAtual" name="senhaAtual" required>
+                                <div id="erroSenhaAtual" class="error-message">Por favor, informe sua senha atual</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="novaSenha" class="required">Nova Senha</label>
+                                <input type="password" id="novaSenha" name="novaSenha" required>
+                                <div id="erroNovaSenha" class="error-message">A nova senha deve ter pelo menos 8 caracteres</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="confirmarSenha" class="required">Confirmar Nova Senha</label>
+                                <input type="password" id="confirmarSenha" name="confirmarSenha" required>
+                                <div id="erroConfirmarSenha" class="error-message">As senhas não conferem</div>
+                            </div>
+                        </div>
+                        
+                        <div class="actions">
+                            <button type="button" id="btnCancelarSenha" class="btn btn-secondary">Cancelar</button>
+                            <button type="submit" id="btnSalvarSenha" class="btn">Alterar Senha</button>
+                        </div>
+                    </form>
+                </div>
+                
+                <div id="notificacoes" class="tab-content">
+                    <h2>Notificações</h2>
+                    <form id="formNotificacoes">
+                        <div class="profile-section">
+                            <h3>Preferências de Notificação</h3>
+                            <div class="form-group">
+                                <input type="checkbox" id="notifEmail" name="notifEmail" checked>
+                                <label for="notifEmail" style="display: inline;">Receber notificações por e-mail</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="checkbox" id="notifSMS" name="notifSMS" checked>
+                                <label for="notifSMS" style="display: inline;">Receber notificações por SMS</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="checkbox" id="notifPromo" name="notifPromo" checked>
+                                <label for="notifPromo" style="display: inline;">Receber ofertas e promoções</label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <input type="checkbox" id="notifPedido" name="notifPedido" checked>
+                                <label for="notifPedido" style="display: inline;">Atualizações de status de pedidos</label>
+                            </div>
+                        </div>
+                        
+                        <div class="actions">
+                            <button type="submit" id="btnSalvarNotificacoes" class="btn">Salvar Preferências</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navegação entre abas
+        const menuLinks = document.querySelectorAll('.menu-list a');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        menuLinks.forEach(link => {
+            link.addEventListener('click', function(e) {
+                if (this.id === 'btnSair') {
+                    if (confirm('Deseja realmente sair?')) {
+                        alert('Você foi desconectado com sucesso!');
+                        // Aqui seria feito o logout e redirecionamento
+                    }
+                    return;
+                }
+                
+                e.preventDefault();
+                
+                // Remove a classe active de todos os links e conteúdos
+                menuLinks.forEach(item => item.classList.remove('active'));
+                tabContents.forEach(tab => tab.classList.remove('active'));
+                
+                // Adiciona a classe active ao link clicado e ao conteúdo correspondente
+                this.classList.add('active');
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // Formulário de dados pessoais
+        document.getElementById('formDadosPessoais').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let valid = true;
+            
+            // Validação simples
+            const nome = document.getElementById('nome').value;
+            if (!nome) {
+                document.getElementById('erroNome').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroNome').style.display = 'none';
+            }
+            
+            const sobrenome = document.getElementById('sobrenome').value;
+            if (!sobrenome) {
+                document.getElementById('erroSobrenome').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroSobrenome').style.display = 'none';
+            }
+            
+            const email = document.getElementById('email').value;
+            if (!email || !email.includes('@')) {
+                document.getElementById('erroEmail').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroEmail').style.display = 'none';
+            }
+            
+            const telefone = document.getElementById('telefone').value;
+            if (!telefone) {
+                document.getElementById('erroTelefone').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroTelefone').style.display = 'none';
+            }
+            
+            if (valid) {
+                // Atualiza o nome e email exibidos no cabeçalho
+                document.getElementById('nomeUsuario').textContent = nome + ' ' + sobrenome;
+                document.getElementById('emailUsuario').textContent = email;
+                
+                // Atualiza as iniciais no avatar
+                document.getElementById('avatarUsuario').textContent = nome.charAt(0) + sobrenome.charAt(0);
+                
+                alert('Dados atualizados com sucesso!');
+            }
+        });
+        
+        // Formulário de alteração de senha
+        document.getElementById('formAlterarSenha').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            let valid = true;
+            
+            const senhaAtual = document.getElementById('senhaAtual').value;
+            if (!senhaAtual) {
+                document.getElementById('erroSenhaAtual').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroSenhaAtual').style.display = 'none';
+            }
+            
+            const novaSenha = document.getElementById('novaSenha').value;
+            if (!novaSenha || novaSenha.length < 8) {
+                document.getElementById('erroNovaSenha').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroNovaSenha').style.display = 'none';
+            }
+            
+            const confirmarSenha = document.getElementById('confirmarSenha').value;
+            if (novaSenha !== confirmarSenha) {
+                document.getElementById('erroConfirmarSenha').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroConfirmarSenha').style.display = 'none';
+            }
+            
+            if (valid) {
+                alert('Senha alterada com sucesso!');
+                this.reset();
+            }
+        });
+        
+        // Formulário de notificações
+        document.getElementById('formNotificacoes').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Preferências de notificação salvas com sucesso!');
+        });
+        
+        // Botões de cancelar
+        document.getElementById('btnCancelarDados').addEventListener('click', function() {
+            if (confirm('Deseja realmente cancelar as alterações?')) {
+                document.getElementById('formDadosPessoais').reset();
+            }
+        });
+        
+        document.getElementById('btnCancelarSenha').addEventListener('click', function() {
+            if (confirm('Deseja realmente cancelar a alteração de senha?')) {
+                document.getElementById('formAlterarSenha').reset();
+            }
+        });
+        
+        // Adicionar novo endereço
+        document.getElementById('btnAdicionarEndereco').addEventListener('click', function() {
+            alert('Funcionalidade de adicionar endereço seria aberta aqui!');
+        });
+        
+        // Botões de editar e remover endereço
+        const botoesEditar = document.querySelectorAll('.btn-editar');
+        botoesEditar.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const endereco = this.closest('.address-card');
+                alert('Funcionalidade de editar endereço seria aberta aqui!');
+            });
+        });
+        
+        const botoesRemover = document.querySelectorAll('.btn-remover');
+        botoesRemover.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const endereco = this.closest('.address-card');
+                if (confirm('Deseja realmente remover este endereço?')) {
+                    alert('Endereço removido com sucesso!');
+                }
+            });
+        });
+        
+        const botoesPadrao = document.querySelectorAll('.btn-padrao');
+        botoesPadrao.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const endereco = this.closest('.address-card');
+                alert('Este endereço foi definido como padrão!');
+            });
+        });
+    </script>
+</body>
+</html>

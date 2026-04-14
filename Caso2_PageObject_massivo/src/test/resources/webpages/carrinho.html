@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho de Compras - Sistema TIM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #004B93;
+            margin-bottom: 20px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #004B93;
+        }
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+        }
+        .nav-links a:hover {
+            color: #004B93;
+        }
+        .cart-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        .cart-table th {
+            background-color: #f0f0f0;
+            padding: 12px;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+        }
+        .cart-table td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+            vertical-align: middle;
+        }
+        .product-image {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+        .product-name {
+            font-weight: bold;
+        }
+        .product-price {
+            color: #004B93;
+            font-weight: bold;
+        }
+        .quantity-selector {
+            display: flex;
+            align-items: center;
+        }
+        .quantity-selector button {
+            width: 25px;
+            height: 25px;
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .quantity-selector input {
+            width: 40px;
+            height: 25px;
+            text-align: center;
+            border: 1px solid #ddd;
+            margin: 0 5px;
+        }
+        .remove-btn {
+            background-color: #ff4d4d;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .remove-btn:hover {
+            background-color: #e60000;
+        }
+        .cart-summary {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+        }
+        .summary-total {
+            font-size: 18px;
+            font-weight: bold;
+            border-top: 1px solid #ddd;
+            padding-top: 10px;
+            margin-top: 10px;
+        }
+        .btn {
+            background-color: #004B93;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            display: inline-block;
+        }
+        .btn:hover {
+            background-color: #003366;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .empty-cart {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+        .empty-cart p {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #666;
+        }
+        .coupon-section {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .coupon-section input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            flex-grow: 1;
+        }
+        .coupon-section button {
+            padding: 10px 15px;
+            background-color: #6c757d;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .coupon-section button:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">TIM Shop</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Produtos</a>
+                <a href="#">Categorias</a>
+                <a href="#">Minha Conta</a>
+                <a href="#" style="font-weight: bold; color: #004B93;">Carrinho</a>
+            </div>
+        </div>
+
+        <h1>Seu Carrinho de Compras</h1>
+        
+        <div id="carrinhoComItens">
+            <table class="cart-table" id="tabelaCarrinho">
+                <thead>
+                    <tr>
+                        <th>Produto</th>
+                        <th>Descrição</th>
+                        <th>Preço</th>
+                        <th>Quantidade</th>
+                        <th>Subtotal</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="item1">
+                        <td>
+                            <img src="https://via.placeholder.com/80" alt="Smartphone XYZ" class="product-image">
+                        </td>
+                        <td>
+                            <div class="product-name">Smartphone XYZ Ultra Premium</div>
+                            <div>SKU: SP12345678</div>
+                        </td>
+                        <td class="product-price">R$ 2.499,00</td>
+                        <td>
+                            <div class="quantity-selector">
+                                <button class="btn-diminuir">-</button>
+                                <input type="number" value="1" min="1" class="quantidade-produto">
+                                <button class="btn-aumentar">+</button>
+                            </div>
+                        </td>
+                        <td class="product-price subtotal">R$ 2.499,00</td>
+                        <td>
+                            <button class="remove-btn">Remover</button>
+                        </td>
+                    </tr>
+                    <tr id="item2">
+                        <td>
+                            <img src="https://via.placeholder.com/80" alt="Capa Protetora" class="product-image">
+                        </td>
+                        <td>
+                            <div class="product-name">Capa Protetora Premium</div>
+                            <div>SKU: CP98765432</div>
+                        </td>
+                        <td class="product-price">R$ 99,90</td>
+                        <td>
+                            <div class="quantity-selector">
+                                <button class="btn-diminuir">-</button>
+                                <input type="number" value="2" min="1" class="quantidade-produto">
+                                <button class="btn-aumentar">+</button>
+                            </div>
+                        </td>
+                        <td class="product-price subtotal">R$ 199,80</td>
+                        <td>
+                            <button class="remove-btn">Remover</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="coupon-section">
+                <input type="text" id="cupomDesconto" placeholder="Código do cupom de desconto">
+                <button id="btnAplicarCupom">Aplicar Cupom</button>
+            </div>
+            
+            <div class="cart-summary">
+                <div class="summary-row">
+                    <div>Subtotal:</div>
+                    <div id="valorSubtotal">R$ 2.698,80</div>
+                </div>
+                <div class="summary-row">
+                    <div>Frete:</div>
+                    <div id="valorFrete">R$ 25,00</div>
+                </div>
+                <div class="summary-row" id="descontoRow" style="display: none;">
+                    <div>Desconto:</div>
+                    <div id="valorDesconto">-R$ 0,00</div>
+                </div>
+                <div class="summary-row summary-total">
+                    <div>Total:</div>
+                    <div id="valorTotal">R$ 2.723,80</div>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button class="btn btn-secondary" id="btnContinuarComprando">Continuar Comprando</button>
+                <button class="btn" id="btnFinalizarCompra">Finalizar Compra</button>
+            </div>
+        </div>
+        
+        <div class="empty-cart" id="carrinhoVazio">
+            <p>Seu carrinho está vazio.</p>
+            <button class="btn" id="btnIrParaProdutos">Ver Produtos</button>
+        </div>
+    </div>
+
+    <script>
+        // Controle de quantidade
+        const botoesAumentar = document.querySelectorAll('.btn-aumentar');
+        const botoesDiminuir = document.querySelectorAll('.btn-diminuir');
+        const botoesRemover = document.querySelectorAll('.remove-btn');
+        
+        function atualizarSubtotal(row) {
+            const preco = parseFloat(row.querySelector('.product-price').textContent.replace('R$ ', '').replace('.', '').replace(',', '.'));
+            const quantidade = parseInt(row.querySelector('.quantidade-produto').value);
+            const subtotal = preco * quantidade;
+            
+            // Formata o subtotal para o formato brasileiro
+            const subtotalFormatado = subtotal.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2
+            }).replace('R$', 'R$ ');
+            
+            row.querySelector('.subtotal').textContent = subtotalFormatado;
+            
+            atualizarTotal();
+        }
+        
+        function atualizarTotal() {
+            const subtotais = document.querySelectorAll('.subtotal');
+            let total = 0;
+            
+            subtotais.forEach(subtotal => {
+                const valor = parseFloat(subtotal.textContent.replace('R$ ', '').replace('.', '').replace(',', '.'));
+                total += valor;
+            });
+            
+            const frete = parseFloat(document.getElementById('valorFrete').textContent.replace('R$ ', '').replace('.', '').replace(',', '.'));
+            
+            // Verifica se há desconto aplicado
+            let desconto = 0;
+            const descontoRow = document.getElementById('descontoRow');
+            if (descontoRow.style.display !== 'none') {
+                desconto = parseFloat(document.getElementById('valorDesconto').textContent.replace('-R$ ', '').replace('.', '').replace(',', '.'));
+            }
+            
+            const totalGeral = total + frete - desconto;
+            
+            // Formata os valores para o formato brasileiro
+            document.getElementById('valorSubtotal').textContent = total.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2
+            }).replace('R$', 'R$ ');
+            
+            document.getElementById('valorTotal').textContent = totalGeral.toLocaleString('pt-BR', {
+                style: 'currency',
+                currency: 'BRL',
+                minimumFractionDigits: 2
+            }).replace('R$', 'R$ ');
+        }
+        
+        botoesAumentar.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                input.value = parseInt(input.value) + 1;
+                atualizarSubtotal(this.closest('tr'));
+            });
+        });
+        
+        botoesDiminuir.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const input = this.parentElement.querySelector('input');
+                if (parseInt(input.value) > 1) {
+                    input.value = parseInt(input.value) - 1;
+                    atualizarSubtotal(this.closest('tr'));
+                }
+            });
+        });
+        
+        botoesRemover.forEach(botao => {
+            botao.addEventListener('click', function() {
+                const row = this.closest('tr');
+                row.remove();
+                
+                // Verifica se ainda há itens no carrinho
+                const linhasTabela = document.querySelectorAll('#tabelaCarrinho tbody tr');
+                if (linhasTabela.length === 0) {
+                    document.getElementById('carrinhoComItens').style.display = 'none';
+                    document.getElementById('carrinhoVazio').style.display = 'block';
+                } else {
+                    atualizarTotal();
+                }
+            });
+        });
+        
+        // Aplicar cupom de desconto
+        document.getElementById('btnAplicarCupom').addEventListener('click', function() {
+            const cupom = document.getElementById('cupomDesconto').value.trim().toUpperCase();
+            
+            if (cupom === 'TIM10') {
+                // Aplica 10% de desconto
+                const subtotal = parseFloat(document.getElementById('valorSubtotal').textContent.replace('R$ ', '').replace('.', '').replace(',', '.'));
+                const desconto = subtotal * 0.1;
+                
+                document.getElementById('valorDesconto').textContent = '-' + desconto.toLocaleString('pt-BR', {
+                    style: 'currency',
+                    currency: 'BRL',
+                    minimumFractionDigits: 2
+                }).replace('R$', 'R$ ');
+                
+                document.getElementById('descontoRow').style.display = 'flex';
+                atualizarTotal();
+                
+                alert('Cupom TIM10 aplicado com sucesso! Desconto de 10%.');
+            } else if (cupom === 'FRETEGRATIS') {
+                // Aplica frete grátis
+                document.getElementById('valorFrete').textContent = 'R$ 0,00';
+                alert('Cupom FRETEGRATIS aplicado com sucesso!');
+                atualizarTotal();
+            } else if (cupom) {
+                alert('Cupom inválido ou expirado.');
+            }
+        });
+        
+        // Botões de navegação
+        document.getElementById('btnContinuarComprando').addEventListener('click', function() {
+            // Redirecionar para a página de produtos
+            alert('Redirecionando para a página de produtos...');
+        });
+        
+        document.getElementById('btnFinalizarCompra').addEventListener('click', function() {
+            // Redirecionar para a página de checkout
+            alert('Redirecionando para o checkout...');
+        });
+        
+        document.getElementById('btnIrParaProdutos').addEventListener('click', function() {
+            // Redirecionar para a página de produtos
+            alert('Redirecionando para a página de produtos...');
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Produto - Sistema TIM</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #004B93;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .required::after {
+            content: " *";
+            color: red;
+        }
+        .btn {
+            background-color: #004B93;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn:hover {
+            background-color: #003366;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+        .error-message {
+            color: red;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cadastro de Produto</h1>
+        <form id="formCadastroProduto">
+            <div class="form-group">
+                <label for="nomeProduto" class="required">Nome do Produto</label>
+                <input type="text" id="nomeProduto" name="nomeProduto" placeholder="Digite o nome do produto" required>
+                <div id="erroNomeProduto" class="error-message">O nome do produto é obrigatório</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="skuProduto" class="required">SKU</label>
+                <input type="text" id="skuProduto" name="skuProduto" placeholder="Digite o código SKU" required>
+                <div id="erroSkuProduto" class="error-message">O SKU é obrigatório</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="precoProduto" class="required">Preço (R$)</label>
+                <input type="number" id="precoProduto" name="precoProduto" step="0.01" min="0" placeholder="0,00" required>
+                <div id="erroPrecoProduto" class="error-message">O preço é obrigatório</div>
+            </div>
+            
+            <div class="form-group">
+                <label for="categoriaProduto">Categoria</label>
+                <select id="categoriaProduto" name="categoriaProduto">
+                    <option value="">Selecione uma categoria</option>
+                    <option value="smartphones">Smartphones</option>
+                    <option value="planos">Planos</option>
+                    <option value="acessorios">Acessórios</option>
+                    <option value="servicos">Serviços</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="descricaoProduto">Descrição</label>
+                <textarea id="descricaoProduto" name="descricaoProduto" rows="4" placeholder="Digite a descrição do produto"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="estoqueProduto">Quantidade em Estoque</label>
+                <input type="number" id="estoqueProduto" name="estoqueProduto" min="0" placeholder="0">
+            </div>
+            
+            <div class="form-group">
+                <label>Status</label>
+                <div>
+                    <input type="radio" id="statusAtivo" name="statusProduto" value="ativo" checked>
+                    <label for="statusAtivo" style="display: inline;">Ativo</label>
+                    
+                    <input type="radio" id="statusInativo" name="statusProduto" value="inativo" style="margin-left: 20px;">
+                    <label for="statusInativo" style="display: inline;">Inativo</label>
+                </div>
+            </div>
+            
+            <div class="actions">
+                <button type="button" id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+                <button type="submit" id="btnSalvar" class="btn">Salvar</button>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        document.getElementById('formCadastroProduto').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validação simples
+            let valid = true;
+            
+            const nomeProduto = document.getElementById('nomeProduto').value;
+            if (!nomeProduto) {
+                document.getElementById('erroNomeProduto').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroNomeProduto').style.display = 'none';
+            }
+            
+            const skuProduto = document.getElementById('skuProduto').value;
+            if (!skuProduto) {
+                document.getElementById('erroSkuProduto').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroSkuProduto').style.display = 'none';
+            }
+            
+            const precoProduto = document.getElementById('precoProduto').value;
+            if (!precoProduto) {
+                document.getElementById('erroPrecoProduto').style.display = 'block';
+                valid = false;
+            } else {
+                document.getElementById('erroPrecoProduto').style.display = 'none';
+            }
+            
+            if (valid) {
+                alert('Produto cadastrado com sucesso!');
+                // Aqui seria feito o envio dos dados para o servidor
+                this.reset();
+            }
+        });
+        
+        document.getElementById('btnCancelar').addEventListener('click', function() {
+            if (confirm('Deseja realmente cancelar o cadastro? Os dados não serão salvos.')) {
+                document.getElementById('formCadastroProduto').reset();
+                // Redirecionar para a página anterior ou para a lista de produtos
+                // window.location.href = 'lista-produtos.html';
+            }
+        });
+    </script>
+</body>
+</html>
